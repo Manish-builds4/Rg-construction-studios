@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RG Construction Studio | Architecture · Interior · Contractor | Kasaragod</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Josefin+Sans:wght@100;300;400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --earth:#1C1208;
+  --clay:#8B4513;
+  --gold4:#C8963E;
+  --gold5:#E8B45A;
+  --cream3:#F5EDD8;
+  --warm2:#FAF5EC;
+  --rust:#A0522D;
+  --green2:#2D4A2D;
+  --green3:#4A7C5A;
+  --muted3:#8B7355;
+  --border3:rgba(200,150,62,.15);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Josefin Sans',sans-serif;background:var(--warm2);color:var(--earth);overflow-x:hidden;max-width:100vw}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold4)}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--earth);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .9s,visibility .9s}
+#loader.hide{opacity:0;visibility:hidden}
+
+/* Building blocks animation */
+.l-building{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:8px}
+.l-floor{display:flex;gap:3px}
+.l-block{width:18px;height:14px;background:var(--gold4);border-radius:2px;opacity:0;transform:translateY(20px)}
+
+/* Floor animations — bottom to top */
+.l-floor:nth-child(5) .l-block:nth-child(1){animation:blockUp .3s ease .1s forwards}
+.l-floor:nth-child(5) .l-block:nth-child(2){animation:blockUp .3s ease .2s forwards}
+.l-floor:nth-child(5) .l-block:nth-child(3){animation:blockUp .3s ease .3s forwards}
+.l-floor:nth-child(5) .l-block:nth-child(4){animation:blockUp .3s ease .2s forwards}
+.l-floor:nth-child(5) .l-block:nth-child(5){animation:blockUp .3s ease .1s forwards}
+
+.l-floor:nth-child(4) .l-block:nth-child(1){animation:blockUp .3s ease .5s forwards}
+.l-floor:nth-child(4) .l-block:nth-child(2){animation:blockUp .3s ease .6s forwards}
+.l-floor:nth-child(4) .l-block:nth-child(3){animation:blockUp .3s ease .7s forwards}
+.l-floor:nth-child(4) .l-block:nth-child(4){animation:blockUp .3s ease .6s forwards}
+.l-floor:nth-child(4) .l-block:nth-child(5){animation:blockUp .3s ease .5s forwards}
+
+.l-floor:nth-child(3) .l-block:nth-child(1){animation:blockUp .3s ease .9s forwards}
+.l-floor:nth-child(3) .l-block:nth-child(2){animation:blockUp .3s ease 1s forwards}
+.l-floor:nth-child(3) .l-block:nth-child(3){animation:blockUp .3s ease 1.1s forwards}
+.l-floor:nth-child(3) .l-block:nth-child(4){animation:blockUp .3s ease 1s forwards}
+.l-floor:nth-child(3) .l-block:nth-child(5){animation:blockUp .3s ease .9s forwards}
+
+.l-floor:nth-child(2) .l-block:nth-child(1){animation:blockUp .3s ease 1.3s forwards}
+.l-floor:nth-child(2) .l-block:nth-child(2){animation:blockUp .3s ease 1.4s forwards}
+.l-floor:nth-child(2) .l-block:nth-child(3){animation:blockUp .3s ease 1.5s forwards;background:var(--gold5)}
+.l-floor:nth-child(2) .l-block:nth-child(4){animation:blockUp .3s ease 1.4s forwards}
+.l-floor:nth-child(2) .l-block:nth-child(5){animation:blockUp .3s ease 1.3s forwards}
+
+.l-floor:nth-child(1) .l-block:nth-child(1){animation:blockUp .3s ease 1.7s forwards;background:var(--rust);width:8px}
+.l-floor:nth-child(1) .l-block:nth-child(2){animation:blockUp .3s ease 1.8s forwards;background:var(--gold5);width:8px}
+.l-floor:nth-child(1) .l-block:nth-child(3){animation:blockUp .3s ease 1.9s forwards;background:var(--rust);width:8px}
+
+/* Roof triangle */
+.l-roof{width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:24px solid var(--gold4);opacity:0;transform:translateY(-10px);animation:roofDrop .4s ease 2.1s forwards}
+@keyframes roofDrop{to{opacity:1;transform:translateY(0)}}
+
+.l-base{width:100px;height:6px;background:linear-gradient(90deg,var(--gold4),var(--gold5));border-radius:2px;opacity:0;animation:fadeIn3 .4s .1s forwards}
+
+@keyframes blockUp{to{opacity:1;transform:translateY(0)}}
+
+.l-brand2{font-family:'Yeseva One',serif;font-size:1.6rem;color:var(--gold5);letter-spacing:2px;opacity:0;animation:fadeIn3 .8s 2.3s forwards}
+.l-sub3{font-size:.55rem;letter-spacing:6px;text-transform:uppercase;color:rgba(200,150,62,.5);opacity:0;animation:fadeIn3 .6s 2.5s forwards}
+.l-bar3{width:160px;height:1px;background:rgba(200,150,62,.15);overflow:hidden;opacity:0;animation:fadeIn3 .5s 2.3s forwards}
+.l-fill3{height:100%;background:linear-gradient(90deg,var(--gold4),var(--gold5));animation:fill3 1.5s ease forwards 2.4s}
+@keyframes fill3{from{width:0}to{width:100%}}
+@keyframes fadeIn3{to{opacity:1}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;transition:.4s}
+nav.solid{background:rgba(250,245,236,.96);backdrop-filter:blur(16px);box-shadow:0 1px 30px rgba(28,18,8,.08);border-bottom:1px solid var(--border3)}
+.nav-logo2{display:flex;flex-direction:column;text-decoration:none}
+.nl-main{font-family:'Yeseva One',serif;font-size:1.2rem;color:var(--earth);letter-spacing:1px;transition:.3s}
+nav:not(.solid) .nl-main{color:var(--cream3)}
+.nl-sub{font-size:.5rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted3);margin-top:1px}
+nav:not(.solid) .nl-sub{color:rgba(245,237,216,.5)}
+.nav-links3{display:flex;gap:32px;list-style:none}
+.nav-links3 a{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted3);text-decoration:none;transition:.3s;font-weight:600}
+nav:not(.solid) .nav-links3 a{color:rgba(245,237,216,.7)}
+.nav-links3 a:hover{color:var(--gold4)}
+.nav-cta2{background:var(--gold4);color:var(--earth);padding:9px 22px;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:.3s;border-radius:2px}
+.nav-cta2:hover{background:var(--gold5);transform:translateY(-1px)}
+.ham3{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.ham3 span{width:22px;height:1.5px;display:block;transition:.3s}
+nav.solid .ham3 span{background:var(--earth)}
+nav:not(.solid) .ham3 span{background:var(--cream3)}
+.mob3{display:none;position:fixed;inset:0;background:var(--earth);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob3.on{display:flex}
+.mob3 a{font-family:'Yeseva One',serif;font-size:2.2rem;color:var(--cream3);text-decoration:none;letter-spacing:2px;transition:.3s}
+.mob3 a:hover{color:var(--gold5)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;width:100%}
+.hero-left{position:relative;overflow:hidden}
+.hero-img3{width:100%;height:100%;min-height:100vh;background:url('https://picsum.photos/seed/kerala1/700/900') center/cover no-repeat;filter:brightness(.6) saturate(1.2)}
+.hero-img3::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(28,18,8,.4),transparent 60%),linear-gradient(to top,rgba(28,18,8,.8),transparent 40%)}
+.hero-badge3{position:absolute;top:100px;left:40px;border:1px solid rgba(200,150,62,.4);padding:12px 20px;backdrop-filter:blur(8px);background:rgba(28,18,8,.4);opacity:0;animation:fadeIn3 .8s 2.6s forwards}
+.hb3-tag{font-size:.55rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold5);margin-bottom:4px}
+.hb3-val{font-family:'Crimson Pro',serif;font-size:1.1rem;color:var(--cream3);font-style:italic}
+.hero-right{background:var(--earth);display:flex;flex-direction:column;justify-content:center;padding:120px 8% 80px;position:relative;overflow:hidden}
+.hero-right::before{content:'RG';position:absolute;right:-20px;bottom:-20px;font-family:'Yeseva One',serif;font-size:16rem;color:rgba(200,150,62,.04);line-height:1;pointer-events:none;user-select:none}
+.hero-eyebrow3{display:flex;align-items:center;gap:14px;margin-bottom:28px;opacity:0;animation:slideIn3 .8s .3s forwards}
+.ey3-line{width:36px;height:1px;background:var(--gold4)}
+.ey3-tag{font-size:.58rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold4)}
+@keyframes slideIn3{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.hero-h1{font-family:'Yeseva One',serif;font-size:clamp(2.5rem,5vw,4.8rem);color:var(--cream3);line-height:1.1;margin-bottom:20px}
+.hero-h1 em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--gold5);display:block;font-weight:300}
+.h1w{display:inline-block;opacity:0;transform:translateY(30px)}
+.h1w:nth-child(1){animation:wordUp3 .8s cubic-bezier(.16,1,.3,1) .5s forwards}
+.h1w:nth-child(2){animation:wordUp3 .8s cubic-bezier(.16,1,.3,1) .65s forwards}
+@keyframes wordUp3{to{opacity:1;transform:translateY(0)}}
+.hero-divline{width:48px;height:2px;background:linear-gradient(90deg,var(--gold4),transparent);margin:24px 0;opacity:0;animation:fadeIn3 .8s 1s forwards}
+.hero-sub3{font-family:'Crimson Pro',serif;font-size:1.05rem;line-height:1.85;color:rgba(245,237,216,.55);font-weight:300;max-width:400px;margin-bottom:40px;opacity:0;animation:fadeIn3 .8s 1.1s forwards}
+.hero-btns3{display:flex;flex-direction:column;gap:12px;max-width:260px;opacity:0;animation:fadeIn3 .8s 1.3s forwards}
+.btn3-primary{background:linear-gradient(135deg,var(--gold4),var(--gold5));color:var(--earth);padding:14px 28px;font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s;font-family:'Josefin Sans',sans-serif;text-decoration:none;display:block;text-align:center}
+.btn3-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,150,62,.3)}
+.btn3-secondary{border:1px solid rgba(200,150,62,.3);color:var(--gold5);padding:14px 28px;font-size:.65rem;font-weight:400;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;display:block;text-align:center;transition:.3s}
+.btn3-secondary:hover{border-color:var(--gold4);background:rgba(200,150,62,.06)}
+.hero-scroll3{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn3 1s 2s forwards}
+.hs3-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold4),transparent);animation:scrollAnim 1.5s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+.hs3-text{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:rgba(200,150,62,.5)}
+
+/* MARQUEE */
+.marquee3{background:var(--gold4);padding:12px 0;overflow:hidden}
+.m3-inner{display:inline-flex;animation:m3scroll 22s linear infinite;white-space:nowrap}
+.m3-item{font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--earth);padding:0 28px;font-weight:600}
+.m3-dot{color:rgba(28,18,8,.35);margin:0 6px}
+
+/* ABOUT */
+.about3{padding:100px 5%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--warm2)}
+.about3-img{position:relative}
+.a3-main{width:100%;aspect-ratio:3/4;background:url('https://picsum.photos/seed/kerala2/600/800') center/cover;display:block}
+.a3-border{position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:1px solid var(--gold4);z-index:-1}
+.a3-badge{position:absolute;bottom:-20px;right:-20px;background:var(--earth);padding:20px 24px;text-align:center}
+.a3bn{font-family:'Yeseva One',serif;font-size:2.2rem;color:var(--gold5);line-height:1}
+.a3bl{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:rgba(200,150,62,.5);margin-top:4px}
+.about3-text .a3-tag{font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:14px}
+.a3-title{font-family:'Yeseva One',serif;font-size:clamp(2rem,3.5vw,3rem);color:var(--earth);line-height:1.2;margin-bottom:8px}
+.a3-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--rust);font-weight:300}
+.a3-founder{font-family:'Crimson Pro',serif;font-size:1rem;color:var(--muted3);font-style:italic;margin-bottom:20px}
+.a3-p{font-family:'Crimson Pro',serif;font-size:.96rem;line-height:1.95;color:#554433;font-weight:300;margin-bottom:14px}
+.a3-creds{margin-top:28px;padding-top:28px;border-top:1px solid var(--border3);display:flex;flex-direction:column;gap:0}
+.a3-cred{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border3);transition:.2s;cursor:default}
+.a3-cred:hover{padding-left:6px}
+.a3-cred-dot{width:5px;height:5px;background:var(--gold4);border-radius:50%;flex-shrink:0}
+.a3-cred-text{font-size:.8rem;color:var(--earth);font-weight:600;letter-spacing:.5px}
+.a3-cred-sub{font-size:.72rem;color:var(--muted3);font-weight:300;margin-top:1px;font-family:'Crimson Pro',serif;font-style:italic}
+.a3-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.a3n{text-align:center;padding:20px 16px;background:var(--cream3);border:1px solid var(--border3)}
+.a3n-n{font-family:'Yeseva One',serif;font-size:2rem;color:var(--gold4);line-height:1}
+.a3n-l{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted3);margin-top:6px}
+
+/* SERVICES */
+.services3{padding:100px 5%;background:var(--earth);position:relative;overflow:hidden}
+.s3-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(200,150,62,.06),transparent)}
+.s3-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px;position:relative;z-index:2}
+.s3-tag{font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold4);margin-bottom:14px}
+.s3-title{font-family:'Yeseva One',serif;font-size:clamp(2.5rem,5vw,5rem);color:var(--cream3);line-height:.95;letter-spacing:-1px}
+.s3-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--gold5);font-size:clamp(2rem,4vw,4rem)}
+.s3-desc{font-family:'Crimson Pro',serif;font-size:.96rem;line-height:1.9;color:rgba(245,237,216,.45);font-weight:300}
+.s3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,150,62,.08);position:relative;z-index:2}
+.sc3{background:var(--earth);padding:44px 32px;position:relative;overflow:hidden;transition:.4s;cursor:default}
+.sc3::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold4),var(--rust));transition:.5s}
+.sc3::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,150,62,.05),transparent);opacity:0;transition:.4s}
+.sc3:hover{background:#221608}
+.sc3:hover::before{width:100%}
+.sc3:hover::after{opacity:1}
+.sc3-num{font-family:'Yeseva One',serif;font-size:4rem;color:rgba(200,150,62,.06);line-height:1;margin-bottom:16px}
+.sc3-icon{font-size:1.5rem;margin-bottom:14px;display:block}
+.sc3-name{font-family:'Yeseva One',serif;font-size:1.1rem;color:var(--cream3);margin-bottom:10px;line-height:1.3;letter-spacing:.5px}
+.sc3-desc{font-family:'Crimson Pro',serif;font-size:.88rem;line-height:1.85;color:rgba(245,237,216,.4);font-weight:300}
+.sc3-cta{display:inline-block;margin-top:20px;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold4);opacity:0;transform:translateX(-8px);transition:.3s}
+.sc3:hover .sc3-cta{opacity:1;transform:translateX(0)}
+
+/* PORTFOLIO */
+.portfolio3{padding:100px 5%;background:var(--cream3)}
+.p3-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.p3-tag{font-size:.6px;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:12px;font-size:.6rem}
+.p3-title{font-family:'Yeseva One',serif;font-size:clamp(2rem,4vw,3.5rem);color:var(--earth);line-height:1.1}
+.p3-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--rust);font-weight:300}
+.p3-link{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold4);text-decoration:none;border-bottom:1px solid rgba(200,150,62,.3);padding-bottom:2px;transition:.3s;font-weight:600}
+.p3-link:hover{border-color:var(--gold4)}
+.p3-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:4px}
+.p3card{position:relative;overflow:hidden;cursor:default}
+.p3card:nth-child(1){grid-column:1/3;grid-row:1/2}
+.p3card:nth-child(4){grid-column:3/5;grid-row:2/3}
+.p3img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s;filter:brightness(.75) saturate(1.1)}
+.p3card:hover .p3img{transform:scale(1.05);filter:brightness(.5) saturate(1.3)}
+.p3overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,18,8,.9),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;transition:.3s}
+.p3name{font-family:'Yeseva One',serif;font-size:.9rem;color:var(--cream3);letter-spacing:.5px}
+.p3type{font-family:'Crimson Pro',serif;font-size:.72rem;font-style:italic;color:var(--gold5);margin-top:3px}
+.p3num{position:absolute;top:16px;left:16px;font-family:'Yeseva One',serif;font-size:1.5rem;color:rgba(245,237,216,.12);transition:.3s}
+.p3card:hover .p3num{color:var(--gold5)}
+
+/* PROCESS */
+.process{padding:100px 5%;background:var(--warm2)}
+.pr-tag{font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--rust);margin-bottom:14px;text-align:center}
+.pr-title{font-family:'Yeseva One',serif;font-size:clamp(2rem,4vw,3.5rem);color:var(--earth);text-align:center;margin-bottom:64px;line-height:1.1}
+.pr-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--rust);font-weight:300}
+.pr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.pr-steps::before{content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--gold4),var(--rust),var(--gold4));z-index:0}
+.pr-step{text-align:center;padding:0 20px;position:relative;z-index:1}
+.pr-step-num{width:64px;height:64px;border-radius:50%;background:var(--earth);border:2px solid var(--gold4);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Yeseva One',serif;font-size:1.3rem;color:var(--gold5);transition:.3s;cursor:default}
+.pr-step:hover .pr-step-num{background:var(--gold4);color:var(--earth);transform:scale(1.1)}
+.pr-step-icon{font-size:1.2rem;margin-bottom:12px}
+.pr-step-title{font-family:'Yeseva One',serif;font-size:.9rem;color:var(--earth);margin-bottom:8px;letter-spacing:.5px}
+.pr-step-desc{font-family:'Crimson Pro',serif;font-size:.82rem;line-height:1.7;color:var(--muted3);font-weight:300}
+
+/* CONTACT */
+.contact3{padding:100px 5%;background:var(--earth);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;overflow:hidden}
+.c3-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 20% 50%,rgba(200,150,62,.06),transparent)}
+.c3-tag{font-size:.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold4);margin-bottom:14px}
+.c3-title{font-family:'Yeseva One',serif;font-size:clamp(2rem,4vw,3.5rem);color:var(--cream3);line-height:1.1;margin-bottom:8px}
+.c3-title em{font-family:'Crimson Pro',serif;font-style:italic;color:var(--gold5);font-weight:300}
+.c3-sub{font-family:'Crimson Pro',serif;font-size:.96rem;color:rgba(245,237,216,.45);font-weight:300;line-height:1.8;margin-bottom:40px}
+.c3-info{display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
+.c3i-l{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold4);margin-bottom:5px}
+.c3i-v{font-size:.88rem;color:var(--cream3);line-height:1.7;font-family:'Crimson Pro',serif;font-weight:300}
+.c3i-v a{color:var(--cream3);text-decoration:none;transition:.3s}
+.c3i-v a:hover{color:var(--gold5)}
+.cform4{display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.cf4-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform4 input,.cform4 select,.cform4 textarea{background:rgba(245,237,216,.05);border:1px solid rgba(200,150,62,.15);color:var(--cream3);padding:14px 16px;font-family:'Josefin Sans',sans-serif;font-size:.78rem;font-weight:300;outline:none;transition:.3s;width:100%;letter-spacing:.5px}
+.cform4 input:focus,.cform4 textarea:focus{border-color:var(--gold4);background:rgba(200,150,62,.06)}
+.cform4 input::placeholder,.cform4 textarea::placeholder{color:rgba(200,150,62,.3)}
+.cform4 select{color:rgba(200,150,62,.4)}
+.cform4 select option{background:var(--earth);color:var(--cream3)}
+.cform4 textarea{resize:vertical;min-height:110px}
+.btn4-submit{background:linear-gradient(135deg,var(--gold4),var(--gold5));color:var(--earth);padding:14px 28px;font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:.3s;width:100%}
+.btn4-submit:hover{box-shadow:0 12px 32px rgba(200,150,62,.25);transform:translateY(-2px)}
+
+/* WA */
+.wa{position:fixed;bottom:28px;right:28px;background:#25D366;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:200;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:.3s;text-decoration:none}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:26px;height:26px;fill:#fff}
+
+/* FOOTER */
+footer{background:#110C05;padding:32px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(200,150,62,.08)}
+.f4-logo{font-family:'Yeseva One',serif;font-size:1rem;color:var(--cream3);letter-spacing:1px}
+.f4-logo span{color:var(--gold4)}
+.f4-copy{font-size:.7rem;color:var(--muted3);font-family:'Crimson Pro',serif;font-style:italic}
+.f4-links{display:flex;gap:20px}
+.f4-links a{font-size:.65rem;color:var(--muted3);text-decoration:none;letter-spacing:1px;transition:.3s}
+.f4-links a:hover{color:var(--gold4)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:.8s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-28px);transition:.8s ease}
+.rv-l.on{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(28px);transition:.8s ease}
+.rv-r.on{opacity:1;transform:translateX(0)}
+@keyframes m3scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links3,.nav-cta2{display:none}.ham3{display:flex}
+  .hero{display:block;min-height:100vh;width:100%;max-width:100vw}
+  .hero-left{display:none}
+  .hero-right{padding:110px 5% 60px;min-height:100vh;width:100%;max-width:100vw;display:block}
+  .hero-right::before{font-size:8rem}
+  .about3,.contact3{grid-template-columns:1fr;gap:40px;padding:70px 5%}
+  .about3-img{margin-bottom:20px}
+  .a3-border{display:none}
+  .a3-badge{bottom:-10px;right:-10px}
+  .s3-header{grid-template-columns:1fr;gap:20px}
+  .s3-grid{grid-template-columns:1fr}
+  .services3{padding:70px 5%}
+  .p3-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .p3card{grid-column:auto!important;grid-row:auto!important}
+  .portfolio3{padding:70px 5%}
+  .pr-steps{grid-template-columns:1fr 1fr;gap:32px}
+  .pr-steps::before{display:none}
+  .process{padding:70px 5%}
+  .cf4-row{grid-template-columns:1fr}
+  .a3-nums{grid-template-columns:repeat(3,1fr)}
+  .hero-btns3{max-width:100%}
+  .logos-row{gap:24px}
+  footer{flex-direction:column;text-align:center;padding:22px 5%}
+  .f4-links{justify-content:center}
+  .marquee3{overflow:hidden}
+  section{overflow-x:hidden}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-building">
+    <!-- Roof -->
+    <div class="l-roof"></div>
+    <!-- Floor 1 - top (chimney/antenna) -->
+    <div class="l-floor">
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+    </div>
+    <!-- Floor 2 -->
+    <div class="l-floor">
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+    </div>
+    <!-- Floor 3 -->
+    <div class="l-floor">
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+    </div>
+    <!-- Floor 4 -->
+    <div class="l-floor">
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+    </div>
+    <!-- Floor 5 - ground -->
+    <div class="l-floor">
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+      <div class="l-block"></div>
+    </div>
+    <!-- Base -->
+    <div class="l-base"></div>
+  </div>
+  <div class="l-brand2">RG Construction</div>
+  <div class="l-sub3">Architecture · Interior · Contractor</div>
+  <div class="l-bar3"><div class="l-fill3"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo2">
+    <span class="nl-main">RG <span style="color:var(--gold4)">Construction</span></span>
+    <span class="nl-sub">Kasaragod · Kerala · Est. 2015</span>
+  </a>
+  <ul class="nav-links3">
+    <li><a href="#about3">About</a></li>
+    <li><a href="#services3">Services</a></li>
+    <li><a href="#portfolio3">Portfolio</a></li>
+    <li><a href="#contact3">Contact</a></li>
+  </ul>
+  <a href="#contact3" class="nav-cta2">Get a Quote</a>
+  <div class="ham3" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob3" id="mob3">
+  <a href="#about3" onclick="toggleMob()">About</a>
+  <a href="#services3" onclick="toggleMob()">Services</a>
+  <a href="#portfolio3" onclick="toggleMob()">Portfolio</a>
+  <a href="#contact3" onclick="toggleMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-img3"></div>
+    <div class="hero-badge3">
+      <div class="hb3-tag">Est. Since</div>
+      <div class="hb3-val">2015 · Kasaragod</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-eyebrow3"><div class="ey3-line"></div><span class="ey3-tag">Architecture · Interior · Contractor</span></div>
+    <h1 class="hero-h1">
+      <span class="h1w">Building</span><br>
+      <span class="h1w">Dreams</span><br>
+      <em>Brick by Brick</em>
+    </h1>
+    <div class="hero-divline"></div>
+    <p class="hero-sub3">RG Construction Studio — Kasaragod's most trusted architecture, interior design and contracting firm. Led by Rashanth G, we transform your vision into spaces that last a lifetime.</p>
+    <div class="hero-btns3">
+      <a href="#portfolio3" class="btn3-primary">View Our Projects</a>
+      <a href="#contact3" class="btn3-secondary">Get Free Consultation</a>
+    </div>
+    <div class="hero-scroll3"><div class="hs3-line"></div><span class="hs3-text">Scroll</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee3">
+  <div class="m3-inner">
+    <span class="m3-item">Architecture <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Interior Design <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Construction <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Kasaragod · Kerala <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Est. 2015 <span class="m3-dot">✦</span></span>
+    <span class="m3-item">4.9 Stars · 266 Reviews <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Free Consultation <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Architecture <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Interior Design <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Construction <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Kasaragod · Kerala <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Est. 2015 <span class="m3-dot">✦</span></span>
+    <span class="m3-item">4.9 Stars · 266 Reviews <span class="m3-dot">✦</span></span>
+    <span class="m3-item">Free Consultation <span class="m3-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about3" id="about3">
+  <div class="rv-l">
+    <div class="about3-img">
+      <img class="a3-main" src="https://picsum.photos/seed/kerala3/600/800" alt="RG Construction">
+      <div class="a3-border"></div>
+      <div class="a3-badge"><div class="a3bn">10+</div><div class="a3bl">Years Experience</div></div>
+    </div>
+  </div>
+  <div class="about3-text rv-r">
+    <div class="a3-tag">About RG Construction</div>
+    <h2 class="a3-title">Built on Passion,<br><em>Driven by Excellence</em></h2>
+    <div class="a3-founder">Founded by Rashanth G · Since 2012</div>
+    <p class="a3-p">RG Construction Studio has been Kasaragod's most trusted name in architecture, interior design and contracting since 2015. Founded by Rashanth G — a professional with roots in Vishwakarma tradition and Vasthushastra — every project carries a deep respect for craft, culture and quality.</p>
+    <p class="a3-p">From dream homes to commercial spaces, we handle everything under one roof — with the same passion that has earned us 4.9 stars and 266 verified reviews from across Kerala.</p>
+    <div class="a3-creds">
+      <div class="a3-cred"><div class="a3-cred-dot"></div><div><div class="a3-cred-text">Architecture & Design</div><div class="a3-cred-sub">Complete architectural planning & execution</div></div></div>
+      <div class="a3-cred"><div class="a3-cred-dot"></div><div><div class="a3-cred-text">Interior & Exterior</div><div class="a3-cred-sub">Full interior fit-out & exterior finishing</div></div></div>
+      <div class="a3-cred"><div class="a3-cred-dot"></div><div><div class="a3-cred-text">General Contracting</div><div class="a3-cred-sub">End-to-end construction management</div></div></div>
+    </div>
+    <div class="a3-nums">
+      <div class="a3n"><div class="a3n-n">4.9★</div><div class="a3n-l">Google Rating</div></div>
+      <div class="a3n"><div class="a3n-n">266+</div><div class="a3n-l">Reviews</div></div>
+      <div class="a3n"><div class="a3n-n">500+</div><div class="a3n-l">Projects</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services3" id="services3">
+  <div class="s3-bg"></div>
+  <div class="s3-header">
+    <div>
+      <div class="s3-tag rv">What We Do</div>
+      <div class="s3-title rv">OUR<br><em>CRAFT</em></div>
+    </div>
+    <p class="s3-desc rv">From foundation to finishing — RG Construction handles every phase of your project with precision, passion and a personal touch that sets us apart.</p>
+  </div>
+  <div class="s3-grid">
+    <div class="sc3 rv"><div class="sc3-num">01</div><span class="sc3-icon">🏗️</span><div class="sc3-name">Architecture & Planning</div><div class="sc3-desc">Complete architectural design from concept drawings to construction plans. Vastu-compliant, modern and traditional styles for homes and commercial buildings.</div><span class="sc3-cta">Explore →</span></div>
+    <div class="sc3 rv"><div class="sc3-num">02</div><span class="sc3-icon">🏠</span><div class="sc3-name">Residential Interiors</div><div class="sc3-desc">Transform your home into a masterpiece. Living rooms, bedrooms, kitchens, bathrooms — every space designed with care and executed with precision.</div><span class="sc3-cta">Explore →</span></div>
+    <div class="sc3 rv"><div class="sc3-num">03</div><span class="sc3-icon">🏢</span><div class="sc3-name">Commercial Spaces</div><div class="sc3-desc">Offices, showrooms, hotels and retail spaces designed to impress clients and inspire the teams who work in them every day.</div><span class="sc3-cta">Explore →</span></div>
+    <div class="sc3 rv"><div class="sc3-num">04</div><span class="sc3-icon">🪵</span><div class="sc3-name">Modular & Joinery</div><div class="sc3-desc">Custom modular kitchens, wardrobes, TV units and built-in furniture crafted with premium materials and flawless finishing.</div><span class="sc3-cta">Explore →</span></div>
+    <div class="sc3 rv"><div class="sc3-num">05</div><span class="sc3-icon">🎨</span><div class="sc3-name">3D Visualization</div><div class="sc3-desc">See your space before a single brick is laid. Photorealistic 3D renders help you visualize and perfect every detail of your dream project.</div><span class="sc3-cta">Explore →</span></div>
+    <div class="sc3 rv"><div class="sc3-num">06</div><span class="sc3-icon">🔨</span><div class="sc3-name">General Contracting</div><div class="sc3-desc">End-to-end construction management. We handle civil work, tiling, painting, electrical, plumbing — your single point of contact for everything.</div><span class="sc3-cta">Explore →</span></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio3" id="portfolio3">
+  <div class="p3-header rv">
+    <div>
+      <div class="p3-tag">Our Work</div>
+      <h2 class="p3-title">Recent <em>Projects</em></h2>
+    </div>
+    <a href="#contact3" class="p3-link">Start Yours →</a>
+  </div>
+  <div class="p3-grid rv">
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala4/600/300" alt=""><div class="p3num">01</div><div class="p3overlay"><div class="p3name">Modern Villa — Kasaragod</div><div class="p3type">Architecture & Interior</div></div></div>
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala5/300/280" alt=""><div class="p3num">02</div><div class="p3overlay"><div class="p3name">Luxury Living Room</div><div class="p3type">Residential Interior</div></div></div>
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala6/300/280" alt=""><div class="p3num">03</div><div class="p3overlay"><div class="p3name">Commercial Office</div><div class="p3type">Commercial Design</div></div></div>
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala7/600/280" alt=""><div class="p3num">04</div><div class="p3overlay"><div class="p3name">Modular Kitchen</div><div class="p3type">Joinery & Modular</div></div></div>
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala8/300/280" alt=""><div class="p3num">05</div><div class="p3overlay"><div class="p3name">Master Bedroom</div><div class="p3type">Residential Interior</div></div></div>
+    <div class="p3card"><img class="p3img" src="https://picsum.photos/seed/kerala9/300/280" alt=""><div class="p3num">06</div><div class="p3overlay"><div class="p3name">Restaurant Interior</div><div class="p3type">Commercial Design</div></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="pr-tag rv">How We Work</div>
+  <h2 class="pr-title rv">Our <em>Process</em></h2>
+  <div class="pr-steps">
+    <div class="pr-step rv"><div class="pr-step-num">01</div><div class="pr-step-icon">💬</div><div class="pr-step-title">Consultation</div><div class="pr-step-desc">Free initial meeting to understand your vision, requirements and budget.</div></div>
+    <div class="pr-step rv"><div class="pr-step-num">02</div><div class="pr-step-icon">📐</div><div class="pr-step-title">Design & 3D</div><div class="pr-step-desc">We create detailed plans and photorealistic 3D renders for your approval.</div></div>
+    <div class="pr-step rv"><div class="pr-step-num">03</div><div class="pr-step-icon">🔨</div><div class="pr-step-title">Execution</div><div class="pr-step-desc">Our skilled team brings the design to life with precision and quality materials.</div></div>
+    <div class="pr-step rv"><div class="pr-step-num">04</div><div class="pr-step-icon">🏠</div><div class="pr-step-title">Handover</div><div class="pr-step-desc">Final walkthrough, finishing touches and complete handover of your dream space.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact3" id="contact3">
+  <div class="c3-bg"></div>
+  <div class="rv-l">
+    <div class="c3-tag">Get In Touch</div>
+    <h2 class="c3-title">Let's Build<br>Your <em>Dream Space</em></h2>
+    <p class="c3-sub">Ready to transform your space? Book a free consultation with Rashanth G and let's bring your vision to life.</p>
+    <div class="c3-info">
+      <div><div class="c3i-l">Phone & WhatsApp</div><div class="c3i-v"><a href="tel:+918075385204">+91 80753 85204</a><br><a href="tel:+919496846760">+91 94968 46760</a></div></div>
+      <div><div class="c3i-l">Studio Address</div><div class="c3i-v">Apsara Tiger Garden Business Centre<br>2nd Floor, Near Mehboob Theatre<br>KPR Road, Kasaragod — 671123</div></div>
+      <div><div class="c3i-l">Working Hours</div><div class="c3i-v">Monday – Saturday · 9AM – 6PM</div></div>
+      <div><div class="c3i-l">Follow Our Work</div><div class="c3i-v"><a href="https://instagram.com/rg_constructionstudio" target="_blank">@rg_constructionstudio</a></div></div>
+    </div>
+  </div>
+  <div class="cform4 rv-r">
+    <div class="cf4-row">
+      <input type="text" placeholder="Your Name">
+      <input type="tel" placeholder="Phone Number">
+    </div>
+    <select><option disabled selected>Project Type</option><option>Home Construction</option><option>Residential Interior</option><option>Commercial Interior</option><option>Architecture & Planning</option><option>Renovation / Remodelling</option><option>Modular Kitchen / Furniture</option><option>Other</option></select>
+    <input type="text" placeholder="Location / Area">
+    <input type="text" placeholder="Budget Range (optional)">
+    <textarea placeholder="Tell us about your dream project..."></textarea>
+    <button class="btn4-submit">Send Message →</button>
+  </div>
+</section>
+
+<a href="https://wa.me/918075385204" class="wa" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<footer>
+  <div class="f4-logo">RG <span>Construction</span> Studio</div>
+  <div class="f4-copy">© 2025 RG Construction Studio, Kasaragod. All rights reserved.</div>
+  <div class="f4-links"><a href="#about3">About</a><a href="#services3">Services</a><a href="#portfolio3">Portfolio</a><a href="#contact3">Contact</a></div>
+</footer>
+
+<script>
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),3200);
+  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',window.scrollY>60));
+  function toggleMob(){document.getElementById('mob3').classList.toggle('on')}
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*90);obs.unobserve(e.target)}})
+  },{threshold:.08});
+  document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
